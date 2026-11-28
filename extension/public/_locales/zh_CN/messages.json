@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "TabNest"
+  },
+  "extensionDescription": {
+    "message": "保存、收纳和恢复原生标签组，支持可选的 WebDAV 加密同步。"
+  }
+}

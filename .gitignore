@@ -1,0 +1,17 @@
+# Dependencies and build outputs
+/extension/node_modules/
+/extension/dist/
+/release/
+
+# Local environment and deployment secrets
+.env
+.env.*
+/deploy/.env*
+!.env.example
+*.key
+privkey*.pem
+
+# Local backups and system files
+tabnest.dump
+.DS_Store
+extension/dist-webstore/

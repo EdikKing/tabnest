@@ -1,0 +1,25 @@
+services:
+  https:
+    image: ${TABNEST_CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    environment:
+      TABNEST_HTTPS_HOST: ${TABNEST_HTTPS_HOST:?Set the HTTPS hostname}
+    ports:
+      - "${TABNEST_HTTPS_BIND:-0.0.0.0}:${TABNEST_HTTPS_PORT:-443}:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - type: bind
+        source: ${TABNEST_TLS_CERT_FILE:?Set the certificate chain path}
+        target: /tls/fullchain.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${TABNEST_TLS_KEY_FILE:?Set the TLS key path}
+        target: /tls/privkey.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      api:
+        condition: service_healthy

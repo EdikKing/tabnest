@@ -1,0 +1,8 @@
+{
+    auto_https disable_redirects
+}
+
+{$TABNEST_HTTPS_HOST}:8443 {
+    tls /tls/fullchain.pem /tls/privkey.pem
+    reverse_proxy /api/v1/* api:8080
+}

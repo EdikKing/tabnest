@@ -1,0 +1,11 @@
+.git
+docs
+extension
+release
+**/.env
+**/.env.*
+deploy/.env*
+**/*.key
+**/privkey*.pem
+**/tabnest.dump
+**/.DS_Store

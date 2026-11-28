@@ -1,0 +1,26 @@
+{
+  "name": "tabnest-extension",
+  "version": "0.7.18",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build",
+    "fixtures": "node scripts/m0-fixtures.mjs",
+    "build:webstore": "vite build --mode webstore"
+  },
+  "dependencies": {
+    "idb": "^8.0.4",
+    "naive-ui": "^2.45.3",
+    "saxes": "6.0.0",
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^24.19.2",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "typescript": "~5.9",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.14"
+  }
+}

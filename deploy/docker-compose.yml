@@ -1,0 +1,57 @@
+x-postgres-client: &postgres-client
+  PGHOST: database
+  PGDATABASE: ${TABNEST_DATABASE:-tabnest}
+  PGUSER: tabnest
+  PGPASSWORD: ${TABNEST_POSTGRES_PASSWORD:?Set TABNEST_POSTGRES_PASSWORD}
+
+services:
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tabnest
+      POSTGRES_USER: tabnest
+      POSTGRES_PASSWORD: ${TABNEST_POSTGRES_PASSWORD:?Set TABNEST_POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tabnest", "-d", "tabnest"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: *postgres-client
+      TABNEST_LISTEN: 0.0.0.0:8080
+      TABNEST_DATABASE_URL: postgresql://database/${TABNEST_DATABASE:-tabnest}?sslmode=disable
+      TABNEST_SNAPSHOT_INTERVAL_MINUTES: ${TABNEST_SNAPSHOT_INTERVAL_MINUTES:-15}
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "tabnest", "healthcheck"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    ports:
+      - "127.0.0.1:${TABNEST_PORT:-8080}:8080"
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    entrypoint: ["/ops/schedule-backup.sh"]
+    environment:
+      <<: *postgres-client
+      TABNEST_BACKUP_INTERVAL_SECONDS: ${TABNEST_BACKUP_INTERVAL_SECONDS:-86400}
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - backups:/backups
+      - ./ops:/ops:ro
+volumes:
+  database:
+  backups:

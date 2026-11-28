@@ -1,0 +1,12 @@
+x-release-postgres: &release-postgres postgres:17-alpine@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32
+
+services:
+  database:
+    image: *release-postgres
+  api:
+    image: ${TABNEST_API_IMAGE:-tabnest/api:0.6.1}
+    build:
+      labels:
+        org.opencontainers.image.version: "0.6.1"
+  backup:
+    image: *release-postgres

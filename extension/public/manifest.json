@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "zh_CN",
+  "version": "0.7.18",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "sidePanel",
+    "storage",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "TabNest",
+    "default_icon": {
+      "16": "icons/tabnest-16.png",
+      "32": "icons/tabnest-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/tabnest-16.png",
+    "32": "icons/tabnest-32.png",
+    "48": "icons/tabnest-48.png",
+    "128": "icons/tabnest-128.png"
+  }
+}
